@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Spanish Speed Run</title>
+<meta name="theme-color" content="#c44a2c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Español">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="top">
+  <h1 id="title">Hoy</h1>
+  <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙︎</button>
+</header>
+
+<main>
+  <!-- TODAY -->
+  <section id="view-today" class="view active">
+    <div class="hero card">
+      <div class="hero-row">
+        <div>
+          <div class="eyebrow" id="dayLabel"></div>
+          <div class="hero-title" id="weekLabel"></div>
+        </div>
+        <div class="countdown"><span id="daysLeft"></span><small>days to Panama</small></div>
+      </div>
+      <p class="focus" id="weekFocus"></p>
+      <p class="milestone"><strong>By Sunday:</strong> <span id="weekMilestone"></span></p>
+    </div>
+
+    <div class="card">
+      <div class="row-between">
+        <h2>Flashcards</h2>
+        <span class="pill" id="streak"></span>
+      </div>
+      <div class="stats">
+        <div><b id="statDue">0</b><small>due</small></div>
+        <div><b id="statNew">0</b><small>new left</small></div>
+        <div><b id="statDone">0</b><small>done today</small></div>
+        <div><b id="statKnown">0</b><small>learned</small></div>
+      </div>
+      <div class="progress"><div id="deckProgress"></div></div>
+      <small class="muted" id="deckProgressLabel"></small>
+      <button class="primary big" id="studyBtn">Study</button>
+    </div>
+
+    <div class="card">
+      <h2>Today's routine</h2>
+      <ul class="checklist" id="checklist"></ul>
+      <button class="ghost" id="minDayBtn">Busy day? Minimum: cards + one 10-min video</button>
+    </div>
+
+    <div class="card">
+      <h2>Listen today</h2>
+      <ul class="links" id="todayLinks"></ul>
+    </div>
+  </section>
+
+  <!-- STUDY -->
+  <section id="view-study" class="view">
+    <div class="study-top">
+      <button class="ghost small" id="endStudy">← Done</button>
+      <span class="muted" id="studyCounts"></span>
+    </div>
+    <div class="flash" id="flash">
+      <div class="flash-tag" id="flashTag"></div>
+      <div class="flash-front" id="flashFront"></div>
+      <div class="flash-back hidden" id="flashBack"></div>
+      <button class="audio-btn" id="speakBtn" aria-label="Play audio">🔊</button>
+    </div>
+    <div class="study-actions">
+      <button class="primary big" id="showBtn">Show answer</button>
+      <div class="grades hidden" id="grades">
+        <button data-g="1" class="g again">Again<small id="iv1"></small></button>
+        <button data-g="2" class="g hard">Hard<small id="iv2"></small></button>
+        <button data-g="3" class="g good">Good<small id="iv3"></small></button>
+        <button data-g="4" class="g easy">Easy<small id="iv4"></small></button>
+      </div>
+      <button class="ghost small" id="knowBtn">I already know this: skip it forever</button>
+    </div>
+    <div class="empty hidden" id="studyEmpty">
+      <div class="big-emoji">✓</div>
+      <h2>¡Listo por hoy!</h2>
+      <p class="muted" id="emptyMsg">No cards due. Go listen to something.</p>
+      <button class="primary" id="moreNewBtn">Learn 10 more new cards</button>
+      <button class="ghost" id="backToday">Back to Today</button>
+    </div>
+  </section>
+
+  <!-- PHRASES -->
+  <section id="view-phrases" class="view">
+    <input type="search" id="phraseSearch" placeholder="Search Spanish or English…" autocomplete="off">
+    <div class="chips" id="phraseChips"></div>
+    <div id="phraseList"></div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="view-plan" class="view">
+    <div class="card">
+      <h2>5 weeks</h2>
+      <div id="weeksList"></div>
+    </div>
+    <div class="card">
+      <h2>Daily routine (60–90 min)</h2>
+      <div id="routineInfo"></div>
+    </div>
+    <div class="card">
+      <h2>Role-play prompts</h2>
+      <p class="muted">Paste into Claude voice mode. Swap the scene daily in week 5.</p>
+      <div id="roleplays"></div>
+    </div>
+    <div class="card">
+      <h2>Resources</h2>
+      <div id="resources"></div>
+    </div>
+    <div class="card">
+      <h2>Grammar shortcuts</h2>
+      <div id="grammar"></div>
+    </div>
+  </section>
+
+  <!-- LACKED -->
+  <section id="view-lacked" class="view">
+    <div class="card">
+      <h2>Words I reached for</h2>
+      <p class="muted">Missed a word in conversation? Add it. It becomes a flashcard tonight.</p>
+      <form id="lackedForm" class="lacked-form">
+        <input id="lackedEn" placeholder="English (what you wanted to say)" required autocomplete="off">
+        <input id="lackedEs" placeholder="Spanish (look it up: SpanishDict)" autocomplete="off">
+        <input id="lackedNote" placeholder="Context (optional)" autocomplete="off">
+        <button class="primary" type="submit">Add</button>
+      </form>
+      <p class="muted small-note">No Spanish yet? Save the English now; fill in the Spanish later and it becomes a card.</p>
+    </div>
+    <div id="lackedList"></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section id="view-settings" class="view">
+    <div class="card">
+      <h2>Study</h2>
+      <label class="field">New cards per day <b id="newPerDayVal"></b>
+        <input type="range" id="newPerDay" min="10" max="60" step="5">
+      </label>
+      <label class="toggle"><input type="checkbox" id="autoplay"> Auto-play audio</label>
+      <label class="field">Voice
+        <select id="voiceSel"></select>
+      </label>
+      <label class="field">Speech speed <b id="rateVal"></b>
+        <input type="range" id="rate" min="0.6" max="1.1" step="0.05">
+      </label>
+      <button class="ghost" id="testVoice">Test voice</button>
+    </div>
+    <div class="card">
+      <h2>Decks</h2>
+      <div id="deckToggles"></div>
+    </div>
+    <div class="card">
+      <h2>Trip date</h2>
+      <label class="field">Flight day <input type="date" id="tripDate"></label>
+    </div>
+    <div class="card">
+      <h2>Backup</h2>
+      <p class="muted">iPhone can clear app data if storage gets tight. Export a backup weekly (save to Files or email it to yourself).</p>
+      <button class="ghost" id="exportBtn">Export progress</button>
+      <label class="ghost file-btn">Import progress<input type="file" id="importFile" accept="application/json"></label>
+      <a class="ghost" href="anki-import.csv" download>Download Anki deck (CSV)</a>
+      <button class="danger" id="resetBtn">Reset all progress</button>
+    </div>
+    <p class="muted center small-note">Frequency data: hermitdave/FrequencyWords (CC-BY-SA 4.0). <span id="version"></span></p>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-view="today" class="active"><span>☀︎</span>Today</button>
+  <button data-view="study"><span>▢</span>Cards</button>
+  <button data-view="phrases"><span>❝</span>Phrases</button>
+  <button data-view="plan"><span>☰</span>Plan</button>
+  <button data-view="lacked"><span>＋</span>Words</button>
+</nav>
+
+<div class="toast hidden" id="toast"></div>
+
+<script src="data.js"></script>
+<script src="srs.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
